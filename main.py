@@ -9,3 +9,9 @@ def generate_password(length, use_digits, use_symbols):
 
     if use_symbols:
         characters += string.punctuation
+    if not characters:
+        raise ValueError("No characters selected!")
+
+    password = ''.join(
+        secrets.choice(characters) for _ in range(length)
+    )
