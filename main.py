@@ -17,4 +17,10 @@ def generate_password(length, use_digits, use_symbols):
     )
 return password
 
+def main():
+    print("\n==============================")
+    print("      PASSWORD GENERATOR")
+    print("==============================")
 
+    try:
+        length = int(input("Enter password length: "))
