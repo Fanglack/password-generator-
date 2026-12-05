@@ -15,3 +15,6 @@ def generate_password(length, use_digits, use_symbols):
     password = ''.join(
         secrets.choice(characters) for _ in range(length)
     )
+return password
+
+
