@@ -18,9 +18,9 @@ def generate_password(length, use_digits, use_symbols):
 return password
 
 def main():
-    print("\n==============================")
+    print("\n=============================")
     print("      PASSWORD GENERATOR")
-    print("==============================")
+    print("=============================")
 
     try:
         length = int(input("Enter password length: "))
