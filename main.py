@@ -24,3 +24,5 @@ def main():
 
     try:
         length = int(input("Enter password length: "))
+        if length < 1:
+            
