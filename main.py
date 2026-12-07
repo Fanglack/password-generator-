@@ -25,5 +25,4 @@ def main():
     try:
         length = int(input("Enter password length: "))
         if length < 1:
-            print("Password length must be at least 1.")
-            return   
+            
