@@ -5,11 +5,11 @@ def generate_password(length, use_digits, use_symbols):
     char = string.ascii_letters
 
     if use_digits:
-        characters += string.digits
+        char += string.digits
 
     if use_symbols:
         char += string.punctuation
-    if not characters:
+    if not char:
         raise ValueError("No characters selected!")
 
     password = ''.join(
