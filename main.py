@@ -13,7 +13,7 @@ def generate_password(length, use_digits, use_symbols):
         raise ValueError("No characters selected!")
 
     password = ''.join(
-        secrets.choice(characters) for _ in range(length)
+        secrets.choice(char) for _ in range(length)
     )
 return password
 
