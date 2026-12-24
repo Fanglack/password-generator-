@@ -5,7 +5,8 @@ import secrets
 def generate_password(length, use_digits, use_symbols):
     char = string.ascii_letters
 
-    
+    if use_digits:
+        char += string.digits
 
     if use_symbols:
         char += string.punctuation
