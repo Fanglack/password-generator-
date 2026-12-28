@@ -8,8 +8,8 @@ def generate_password(length, use_digits, use_symbols):
     if use_digits:
         char += string.digits
 
-    if use_symbols:
-        char += string.punctuation
+    # if use_symbols:
+    #     char += string.punctuation
 
     if not char:
         raise ValueError("No characters selected!")
