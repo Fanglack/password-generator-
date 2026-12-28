@@ -2,23 +2,20 @@
 import string
 import secrets
 
-def generate_password(length, use_digits, use_symbols):
-    char = string.ascii_letters
+
+def generate_password(length, use_digits=True, use_symbols=True):
+    if length < 1:
+        raise ValueError("Password length must be at least 1.")
+
+    characters = string.ascii_letters
 
     if use_digits:
-        char += string.digits
+        characters += string.digits
 
-    # if use_symbols:
-    #     char += string.punctuation
+    if use_symbols:
+        characters += string.punctuation
 
-    if not char:
-        raise ValueError("No characters selected!")
-
-    password = ''.join(
-        secrets.choice(char) for _ in range(length)
-    )
-
-    return password
+    return ''.join(secrets.choice(characters) for _ in range(length))
 
 
 def main():
@@ -29,22 +26,15 @@ def main():
     try:
         length = int(input("Enter password length: "))
 
-        if length < 1:
-            print("Password length must be at least 1.")
-            return
+        use_digits = input("Include digits? (y/n): ").strip().lower() == 'y'
+        use_symbols = input("Include symbols? (y/n): ").strip().lower() == 'y'
 
-        use_digits = input("Include digits? (y/n): ").lower() == 'y'
-
-        use_symbols = input("Include symbols? (y/n): ").lower() == 'y'
-
-        password = generate_password(
-            length, use_digits, use_symbols
-        )
+        password = generate_password(length, use_digits, use_symbols)
 
         print("\nGenerated Password:", password)
 
-    except ValueError as e:
-        print("Error:", e)
+    except ValueError as error:
+        print("Error:", error)
 
 
 if __name__ == "__main__":
