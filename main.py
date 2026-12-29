@@ -7,7 +7,7 @@ def generate_password(length, use_digits=True, use_symbols=True):
     if length < 1:
         raise ValueError("Password length must be at least 1.")
 
-    characters = string.ascii_letters
+    characters = string.
 
     if use_digits:
         characters += string.digits
